@@ -1,0 +1,48 @@
+What a Constructor IsA constructor is a specialized lifecycle method inside a class.
+Its sole purpose is to allocate memory and initialize data at the exact millisecond an object is instantiated
+using the new keyword.
+
+The Three Structural Rules of Constructors:
+
+Case A: No Constructor Written (Implicit Inheritance)The Blueprint: 
+You omit the constructor when the child class only needs to extend functionality without introducing
+new fields that require custom initialization values.
+The Execution: The runtime engine uses an invisible pass-through constructor. 
+It copies the parent’s structural framework entirely, allowing the child class to execute 
+new custom methods directly over inherited parent properties.
+
+Case B: Constructor with New Variables (Explicit Initialization)The Blueprint: 
+You write a constructor when the child class introduces brand-new properties that must be populated at instantiation.
+The Condition: You must pass the required parent parameters into the child constructor, 
+and you must execute super(). This builds the parent memory layer first, unlocking the this keyword 
+so you can safely initialize your new child-specific variables.
+
+Case C: Constructor for Resource Setup (Execution Tasks)The Blueprint: 
+You write a constructor—even if your class has no variables—when creating an object requires an immediate runtime action.
+The Execution: If an object cannot do its job without establishing a connection first, you place that code inside 
+the constructor block. Examples include launching a background database connection, reading environment configuration files, 
+or setting up a network timeout clock.
+
+-----------------------------------------------------------------------------------------------------------------------------------
+
+JavaScript Is "Single-Threaded" process?
+Yes, "Single-Threaded" is an official, fundamental computer science term. It is absolutely not a jargon word.
+
+What It Physically MeansA thread is the smallest sequence of programmed instructions that a 
+computer’s Central Processing Unit (CPU) can manage and execute independently.
+
+Multi-Threaded Engines (Like Java): Can run multiple distinct operations at the exact same physical millisecond 
+by utilizing different processor cores simultaneously.
+
+Single-Threaded Engines (Like JavaScript): The runtime environment contains only one single execution stack (called the Call Stack). 
+It can only execute one single line of code at any given moment.
+Because JavaScript is single-threaded, if a line of code hangs (like waiting for a slow API call), 
+the entire single thread would freeze, locking up your web browser screen.
+
+To prevent this thread-locking issue, the JavaScript engine uses Asynchronous non-blocking operations. 
+When you write await fetch(), the single thread offloads the heavy network waiting task to your computer’s 
+operating system background network card. 
+
+The main single thread is instantly freed up to handle user clicks and screen animations. 
+Once the background card finishes fetching the data, it places the result into the runtime queue, 
+and the main thread picks it up to finish executing your code.
